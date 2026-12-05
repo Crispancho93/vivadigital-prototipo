@@ -860,3 +860,9 @@ body[data-page=setup] { --cart-toast-bottom: calc(var(--dock-h) + 80px); }
 .pg-arrow.is-off { opacity: .35; pointer-events: none; }
 .pg-gap { width: 20px; text-align: center; color: var(--muted); font-weight: 700; }
 @media (max-width: 360px) { .pg-n, .pg-arrow { width: 40px; height: 40px; } .pager ol { gap: 2px; } }
+
+/* iOS Safari: en un diálogo con altura automática, un cuerpo con flex: 1 (base 0) se encoge a cero.
+   Base automática: el cuerpo toma la altura de su contenido y solo se encoge (y desplaza) al pasar el máximo. */
+dialog.sheet-f .sheet-body, dialog.cart .cart-body { flex: 1 1 auto; min-height: 0; }
+dialog.sheet-f, dialog.cart { height: auto; }
+dialog.sheet-f .sheet-head, dialog.sheet-f .sheet-foot { flex: none; }
