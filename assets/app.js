@@ -351,7 +351,15 @@
   function catalog() {
     const st = { linea: params.get("linea") || "", cat: params.get("cat") || "", marca: params.get("marca") || "", q: params.get("q") || "",
       disp: params.get("disp") || "", precio: params.get("precio") || "", orden: params.get("orden") || "", pag: +params.get("pag") || 1 };
-    if (st.cat && !st.linea) st.linea = LINE_OF[st.cat]?.id || "";
+    // parámetros de la URL que no existen: se descartan y se avisa, en vez de romper la página
+    let notice = "";
+    if (st.cat && !CAT_NAME[st.cat]) { notice = `La categoría “${esc(st.cat)}” no existe. Te mostramos todo el catálogo.`; st.cat = ""; }
+    if (st.linea && !deptOf(st.linea)) { notice = notice || `La sección “${esc(st.linea)}” no existe. Te mostramos todo el catálogo.`; st.linea = ""; }
+    if (st.cat) st.linea = LINE_OF[st.cat].id;
+    if (!["", "ya", "pedido"].includes(st.disp)) st.disp = "";
+    if (!["", "menor", "mayor"].includes(st.orden)) st.orden = "";
+    if (!PRICE_RANGES.some(r => r[0] === st.precio)) st.precio = "";
+    if (!Number.isFinite(st.pag)) st.pag = 1;
     const base = () => PRODUCTS.filter(p => (!st.linea || p.line.id === st.linea) && (!st.cat || p.categoriaSlug === st.cat) && (!st.q || fold(st.q).split(/\s+/).every(w => p.search.includes(w))));
     const inRange = p => { if (!st.precio) return true; if (!p.precio) return false; const [a, b] = st.precio.split("-").map(Number); return p.precio >= (a || 0) && (!b || p.precio <= b); };
     const byDisp = p => !st.disp || (st.disp === "ya" ? !!p.precio : !p.precio);
@@ -373,6 +381,9 @@
         ${st.cat ? `<li><a href="catalogo.html?linea=${l.id}&amp;cat=${st.cat}" aria-current="page">${CAT_NAME[st.cat]}</a></li>` : ""}
       </ol>`;
       $("#cat-title").innerHTML = title;
+      let n = $("#notice");
+      if (!n) { n = document.createElement("p"); n.id = "notice"; n.className = "notice"; n.setAttribute("role", "status"); $(".page-head").append(n); }
+      n.innerHTML = notice; n.hidden = !notice;
       document.title = `${$("#cat-title").textContent} · Viva Digital`;
     }
     function renderForm() {
@@ -405,9 +416,9 @@
       $("#filter-n").textContent = active.length ? `(${active.length})` : "";
       $("#orden").value = st.orden;
       grid.innerHTML = slice.length ? slice.map(card).join("") : `
-        <div class="empty"><h2>No hay productos con estos filtros</h2>
-          <p>Quita algún filtro o pregúntanos: muchos productos los traemos bajo pedido aunque no estén en la tienda en línea.</p>
-          <div class="empty-actions"><button class="btn btn-primary" type="button" data-clear>Quitar filtros</button>
+        <div class="empty"><h2>${st.q ? `No encontramos “${esc(st.q)}”` : "No hay productos con estos filtros"}</h2>
+          <p>${st.q ? "Revisa cómo lo escribiste, prueba con menos palabras" : "Quita algún filtro"} o pregúntanos: muchos productos los traemos bajo pedido aunque no estén en la tienda en línea.</p>
+          <div class="empty-actions"><button class="btn btn-primary" type="button" data-clear>${st.q ? "Borrar búsqueda y filtros" : "Quitar filtros"}</button>
           <a class="btn btn-wa" href="${waLink(`Hola, busco ${st.q || CAT_NAME[st.cat] || "un producto"}.`)}" target="_blank" rel="noopener">${ICON.chat}<span>Preguntar por WhatsApp</span></a></div></div>`;
       // paginación compacta en una sola fila: flechas, la página actual con sus vecinas y los extremos
       const win = [...new Set([1, st.pag - 1, st.pag, st.pag + 1, pages])].filter(n => n >= 1 && n <= pages).sort((a, b) => a - b);
@@ -424,7 +435,7 @@
     form.addEventListener("change", e => { const n = e.target.name; st[n] = e.target.value; st.pag = 1; redraw(); form.querySelector(`input[name="${n}"]:checked`)?.focus({ preventScroll: true }); });
     $("#orden").addEventListener("change", e => { st.orden = e.target.value; st.pag = 1; renderGrid(); safeHistory(url()); });
     document.addEventListener("click", e => {
-      if (e.target.closest("[data-clear]")) { st.marca = ""; st.disp = ""; st.precio = ""; st.pag = 1; redraw(); }
+      if (e.target.closest("[data-clear]")) { st.marca = ""; st.disp = ""; st.precio = ""; st.q = ""; st.pag = 1; notice = ""; renderHead(); redraw(); }
       const pg = e.target.closest("[data-pag]");
       if (pg) { e.preventDefault(); st.pag = +pg.dataset.pag; renderGrid(); safeHistory(url()); $("#cat-title").scrollIntoView({ block: "start", behavior: reduced() ? "auto" : "smooth" }); }
     });

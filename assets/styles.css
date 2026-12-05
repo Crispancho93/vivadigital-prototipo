@@ -873,3 +873,7 @@ dialog.sheet-f .sheet-head, dialog.sheet-f .sheet-foot { flex: none; }
 .g-main img { position: absolute; inset: 12px; width: calc(100% - 24px); height: calc(100% - 24px); object-fit: contain; }
 .g-thumb { position: relative; display: block; min-width: 0; overflow: hidden; }
 .g-thumb img { position: absolute; inset: 5px; width: calc(100% - 10px); height: calc(100% - 10px); object-fit: contain; }
+
+/* aviso cuando la URL trae una categoría o sección que no existe */
+.notice { margin-top: 10px; padding: 10px 14px; border: 1px solid var(--border); border-left-width: 1px; border-radius: var(--r); background: var(--surface); color: var(--muted); font-size: .9375rem; max-width: 60ch; }
+.notice[hidden] { display: none; }
