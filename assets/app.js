@@ -409,10 +409,16 @@
           <p>Quita algún filtro o pregúntanos: muchos productos los traemos bajo pedido aunque no estén en la tienda en línea.</p>
           <div class="empty-actions"><button class="btn btn-primary" type="button" data-clear>Quitar filtros</button>
           <a class="btn btn-wa" href="${waLink(`Hola, busco ${st.q || CAT_NAME[st.cat] || "un producto"}.`)}" target="_blank" rel="noopener">${ICON.chat}<span>Preguntar por WhatsApp</span></a></div></div>`;
+      // paginación compacta en una sola fila: flechas, la página actual con sus vecinas y los extremos
+      const win = [...new Set([1, st.pag - 1, st.pag, st.pag + 1, pages])].filter(n => n >= 1 && n <= pages).sort((a, b) => a - b);
+      const nums = win.flatMap((n, k) => (k && n - win[k - 1] > 1 ? ["…", n] : [n]));
       pager.innerHTML = pages > 1 ? `
-        <a class="pg ${st.pag === 1 ? "is-off" : ""}" ${st.pag === 1 ? 'aria-disabled="true"' : `href="#" data-pag="${st.pag - 1}"`}>Anterior</a>
-        <ol>${Array.from({ length: pages }, (_, k) => k + 1).map(n => `<li><a class="pg-n" href="#" data-pag="${n}" ${n === st.pag ? 'aria-current="page"' : ""}>${n}</a></li>`).join("")}</ol>
-        <a class="pg ${st.pag === pages ? "is-off" : ""}" ${st.pag === pages ? 'aria-disabled="true"' : `href="#" data-pag="${st.pag + 1}"`}>Siguiente</a>` : "";
+        <p class="pg-info">Página <strong>${st.pag}</strong> de ${pages}</p>
+        <div class="pg-row">
+          <a class="pg pg-arrow ${st.pag === 1 ? "is-off" : ""}" ${st.pag === 1 ? 'aria-disabled="true"' : `href="#" data-pag="${st.pag - 1}"`} aria-label="Página anterior">${ICON.left}</a>
+          <ol>${nums.map(n => n === "…" ? `<li class="pg-gap" aria-hidden="true">…</li>` : `<li><a class="pg-n" href="#" data-pag="${n}" ${n === st.pag ? 'aria-current="page"' : ""} aria-label="Página ${n}">${n}</a></li>`).join("")}</ol>
+          <a class="pg pg-arrow ${st.pag === pages ? "is-off" : ""}" ${st.pag === pages ? 'aria-disabled="true"' : `href="#" data-pag="${st.pag + 1}"`} aria-label="Página siguiente">${ICON.right}</a>
+        </div>` : "";
     }
     const redraw = () => { renderForm(); renderGrid(); safeHistory(url()); };
     form.addEventListener("change", e => { const n = e.target.name; st[n] = e.target.value; st.pag = 1; redraw(); form.querySelector(`input[name="${n}"]:checked`)?.focus({ preventScroll: true }); });
