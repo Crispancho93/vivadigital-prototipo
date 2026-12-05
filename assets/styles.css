@@ -877,3 +877,7 @@ dialog.sheet-f .sheet-head, dialog.sheet-f .sheet-foot { flex: none; }
 /* aviso cuando la URL trae una categoría o sección que no existe */
 .notice { margin-top: 10px; padding: 10px 14px; border: 1px solid var(--border); border-left-width: 1px; border-radius: var(--r); background: var(--surface); color: var(--muted); font-size: .9375rem; max-width: 60ch; }
 .notice[hidden] { display: none; }
+
+/* botón «Productos» del banner: aro de luz RGB que gira de color (el efecto del P4); da movimiento a una imagen fija */
+.btn-glow { box-shadow: 0 0 0 3px color-mix(in srgb, var(--glow) 60%, transparent), 0 10px 30px -10px var(--glow); }
+.btn-glow:hover { box-shadow: 0 0 0 4px var(--glow), 0 12px 34px -8px var(--glow); }

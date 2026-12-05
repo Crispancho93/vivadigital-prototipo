@@ -299,7 +299,7 @@
           <li><strong>${nPedido}</strong><span>bajo pedido</span></li>
         </ul>
         <div class="camp-actions">
-          <a class="btn btn-light btn-lg" href="catalogo.html">Productos</a>
+          <a class="btn btn-light btn-lg btn-glow rgb" href="catalogo.html">Productos</a>
           <a class="btn btn-primary btn-lg" href="${waLink("Hola, vengo de la página de Viva Digital y tengo una pregunta.")}" target="_blank" rel="noopener">Pregúntanos</a>
         </div>
       </div>`;
