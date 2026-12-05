@@ -281,9 +281,10 @@
     const HERO = "assets/hero/";
     const nPedido = PRODUCTS.filter(p => !p.precio).length;
     $("#hero").innerHTML = `
-      <div class="camp-stage camp-mark rgb" aria-hidden="true">
-        <img class="mark" src="${HERO}viva-mark.webp" alt="" width="1000" height="970" fetchpriority="high">
-      </div>
+      <a class="camp-stage camp-monitor" href="producto.html?p=monitor-ultrawide-gaming-34gl750-b" aria-label="Ver el monitor LG UltraWide 34 pulgadas 34GL750-B">
+        <img class="monitor" src="${HERO}lg-34gl750.webp" alt="" width="899" height="527" fetchpriority="high">
+        <span class="camp-tag">Monitor LG UltraWide 34″ 34GL750-B · bajo pedido</span>
+      </a>
       <div class="camp-copy">
         <h1>Tu próximo setup, al precio de hoy.</h1>
         <p class="camp-sub">Tarjetas gráficas, portátiles y periféricos en Medellín. Lo eliges aquí y lo pides por WhatsApp; si no lo tenemos, lo traemos.</p>

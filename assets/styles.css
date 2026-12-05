@@ -890,3 +890,9 @@ dialog.sheet-f .sheet-head, dialog.sheet-f .sheet-foot { flex: none; }
 .camp:has(.camp-mark)::before { background: radial-gradient(45% 55% at 50% 40%, color-mix(in srgb, var(--glow, #E85A2A) 20%, transparent), transparent 72%); }
 @media (max-width: 899px) { .camp-mark { aspect-ratio: auto; } .camp-mark .mark { width: min(62%, 300px); } }
 @media (min-width: 900px) { .camp-mark { padding: 40px var(--g) 40px 0; } .camp-mark .mark { width: min(70%, 460px); } }
+
+/* banner: el monitor LG UltraWide como imagen principal, sobre el escenario oscuro */
+.camp-monitor { display: grid; place-items: center; padding: 28px var(--g) 56px; }
+.camp-monitor::after { left: 12%; right: 12%; bottom: 13%; }
+.camp-monitor .monitor { position: relative; z-index: 1; width: 100%; max-width: 760px; height: auto; filter: drop-shadow(0 24px 30px rgb(0 0 0 / .55)); }
+@media (min-width: 900px) { .camp-monitor { padding: 40px var(--g) 64px 0; } .camp-monitor::after { bottom: 11%; } }
