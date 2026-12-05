@@ -278,18 +278,12 @@
   /* ---------- home ---------- */
   function home() {
     // banner con la diagramación de la propuesta 4 y la fotografía de campaña de la propuesta 6
-    const lineup = ["amd-ryzen-5-9600x", "amd-ryzen-9700x", "amd-ryzen-7-9800-x3d"].map(s => BY[s]).filter(p => p?.precio);
-    const from = Math.min(...lineup.map(p => p.precio));
     const HERO = "assets/hero/";
     const nPedido = PRODUCTS.filter(p => !p.precio).length;
     $("#hero").innerHTML = `
-      <a class="camp-stage" href="catalogo.html?linea=c&amp;cat=procesadores" aria-label="Ver la promoción Ryzen 9000 con cooler de regalo">
-        <img class="cut cut-cooler" src="${HERO}hyper-212.webp" alt="" width="508" height="660">
-        <img class="cut cut-5" src="${HERO}ryzen-5-9600x.webp" alt="" width="618" height="715">
-        <img class="cut cut-7" src="${HERO}ryzen-7-9700x.webp" alt="" width="564" height="653">
-        <img class="cut cut-x3d" src="${HERO}ryzen-7-9800x3d.webp" alt="" width="550" height="631" fetchpriority="high">
-        <span class="camp-tag">${ICON.gift}<span>Ryzen 9000 con cooler de regalo · desde ${money(from)}</span></span>
-      </a>
+      <div class="camp-stage camp-mark rgb" aria-hidden="true">
+        <img class="mark" src="${HERO}viva-mark.webp" alt="" width="1000" height="970" fetchpriority="high">
+      </div>
       <div class="camp-copy">
         <h1>Tu próximo setup, al precio de hoy.</h1>
         <p class="camp-sub">Tarjetas gráficas, portátiles y periféricos en Medellín. Lo eliges aquí y lo pides por WhatsApp; si no lo tenemos, lo traemos.</p>

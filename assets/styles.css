@@ -881,3 +881,12 @@ dialog.sheet-f .sheet-head, dialog.sheet-f .sheet-foot { flex: none; }
 /* botón «Productos» del banner: aro de luz RGB que gira de color (el efecto del P4); da movimiento a una imagen fija */
 .btn-glow { box-shadow: 0 0 0 3px color-mix(in srgb, var(--glow) 60%, transparent), 0 10px 30px -10px var(--glow); }
 .btn-glow:hover { box-shadow: 0 0 0 4px var(--glow), 0 12px 34px -8px var(--glow); }
+
+/* banner: el logo de Viva como imagen principal, con la luz RGB de la marca detrás */
+.camp-mark { display: grid; place-items: center; padding: 24px var(--g) 8px; }
+.camp-mark::after { display: none; }
+.camp-mark .mark { position: relative; z-index: 1; width: min(78%, 420px); height: auto;
+  filter: drop-shadow(0 0 18px color-mix(in srgb, var(--glow) 55%, transparent)) drop-shadow(0 0 2px var(--glow)); }
+.camp:has(.camp-mark)::before { background: radial-gradient(45% 55% at 50% 40%, color-mix(in srgb, var(--glow, #E85A2A) 20%, transparent), transparent 72%); }
+@media (max-width: 899px) { .camp-mark { aspect-ratio: auto; } .camp-mark .mark { width: min(62%, 300px); } }
+@media (min-width: 900px) { .camp-mark { padding: 40px var(--g) 40px 0; } .camp-mark .mark { width: min(70%, 460px); } }
