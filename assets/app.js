@@ -848,7 +848,6 @@
       <div class="sp-copy">
         <h2 id="setups-t">Arma tu setup</h2>
         <p>Recorre un escritorio, elige un producto por objeto, de cualquier marca, y te damos el total. Lo compras todo junto o lo pides por WhatsApp.</p>
-        <div class="sp-objs">${SC.spots.desk.filter(x => x.cat !== "__inside").slice(0, 8).map(x => `<a href="setup.html#${x.cat}">${esc(x.label)}</a>`).join("")}<a href="setup.html#componentes">Componentes del PC</a></div>
         <a class="btn btn-primary btn-lg" href="setup.html">Empezar a armar</a>
       </div>`;
     el.querySelectorAll(".obj").forEach(o => { const c = o.dataset.cat; o.addEventListener("click", ev => { ev.preventDefault(); location.href = `setup.html#${c === "__inside" ? "componentes" : c}`; }); });

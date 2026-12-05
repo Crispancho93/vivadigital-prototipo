@@ -713,9 +713,6 @@ dialog.cats .cats-head, dialog.cats .seg, .finder-bar { flex: none; }
 .sp-copy { display: grid; gap: 14px; align-content: center; justify-items: start; padding: 22px 20px 24px; }
 .sp-copy h2 { font-size: clamp(1.75rem, 4vw, 2.75rem); }
 .sp-copy p { color: var(--muted); max-width: 52ch; }
-.sp-objs { display: flex; flex-wrap: wrap; gap: 6px; }
-.sp-objs a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px; border: 1px solid var(--border); border-radius: 999px; font-size: .875rem; font-weight: 600; text-decoration: none; }
-.sp-objs a:hover { border-color: var(--accent); color: var(--accent-soft); }
 @media (max-width: 599px) { .sp-copy .btn { width: 100%; } }
 @media (min-width: 900px) { .setup-preview { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); margin-top: 48px; } .sp-scene { aspect-ratio: auto; min-height: 420px; } .sp-copy { padding: 36px; } }
 
