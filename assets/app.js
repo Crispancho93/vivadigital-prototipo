@@ -259,7 +259,7 @@
         <ul class="finder-list">${hits.slice(0, 8).map(p => `<li><a href="${productUrl(p)}"><span class="finder-img">${p.imgs[0] ? imgTag(p.imgs[0], "", "56px") : ""}</span>
           <span class="finder-name">${esc(p.nombre)}<small>${esc(CAT_NAME[p.categoriaSlug] || p.categoria)} · ${esc(p.marca)}</small></span>${priceHtml(p, "price-s")}</a></li>`).join("")}</ul>
         ${hits.length > 8 ? `<a class="link-more" href="catalogo.html?q=${encodeURIComponent(raw)}">Ver los ${hits.length} resultados ${ICON.right}</a>` : ""}`
-        : `<p class="finder-empty">No encontramos «${esc(raw)}». Revisa cómo lo escribiste o pregúntanos: muchos productos los traemos bajo pedido.</p>
+        : `<p class="finder-empty">No encontramos “${esc(raw)}”. Revisa cómo lo escribiste o pregúntanos: muchos productos los traemos bajo pedido.</p>
            <a class="btn btn-wa" href="${waLink(`Hola, ¿tienen ${raw}?`)}" target="_blank" rel="noopener">${ICON.chat}<span>Preguntar por WhatsApp</span></a>`;
     };
     input.addEventListener("input", render);
@@ -366,7 +366,7 @@
 
     function renderHead() {
       const l = deptOf(st.linea);
-      const title = st.q ? `Resultados para «${esc(st.q)}»` : st.cat ? CAT_NAME[st.cat] : "Productos";
+      const title = st.q ? `Resultados para “${esc(st.q)}”` : st.cat ? CAT_NAME[st.cat] : "Productos";
       $("#crumbs").innerHTML = `<ol>
         <li><a href="index.html">Inicio</a></li>
         ${l ? `<li><a href="catalogo.html?linea=${l.id}" ${!st.cat ? 'aria-current="page"' : ""}>${l.nombre}</a></li>` : `<li><a href="catalogo.html" aria-current="page">Catálogo</a></li>`}
