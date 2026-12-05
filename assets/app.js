@@ -592,6 +592,11 @@
       const N = 64, c = document.createElement("canvas"); c.width = c.height = N;
       const g = c.getContext("2d", { willReadFrequently: true }); g.drawImage(img, 0, 0, N, N);
       const px = g.getImageData(0, 0, N, N).data;
+      // solo fotos de producto sobre blanco: si el borde no es mayormente blanco (foto de ambiente), no se amplía
+      const white = i => px[i + 3] > 20 && px[i] > 235 && px[i + 1] > 235 && px[i + 2] > 235;
+      let edge = 0, wEdge = 0;
+      for (let k = 0; k < N; k++) for (const [x, y] of [[k, 0], [k, N - 1], [0, k], [N - 1, k]]) { edge++; if (white((y * N + x) * 4)) wEdge++; }
+      if (wEdge / edge < .6) { boxes.set(key, null); return null; }
       let x0 = N, y0 = N, x1 = -1, y1 = -1;
       for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
         const i = (y * N + x) * 4;
@@ -609,7 +614,7 @@
     const k = Math.min(W / img.naturalWidth, H / img.naturalHeight), rw = img.naturalWidth * k, rh = img.naturalHeight * k;
     const ox = (W - rw) / 2, oy = (H - rh) / 2;
     const cw = (b[2] - b[0]) * rw, ch = (b[3] - b[1]) * rh;
-    const s = Math.min(W * .96 / cw, H * .96 / ch, 1.9);
+    const s = Math.min(W * .96 / cw, H * .96 / ch, 1.6);
     if (s <= 1.02) { img.style.transform = ""; return; }
     const cx = ox + (b[0] + b[2]) / 2 * rw, cy = oy + (b[1] + b[3]) / 2 * rh;
     img.style.transformOrigin = "0 0";
