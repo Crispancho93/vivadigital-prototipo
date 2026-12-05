@@ -281,9 +281,9 @@
     const HERO = "assets/hero/";
     const nPedido = PRODUCTS.filter(p => !p.precio).length;
     $("#hero").innerHTML = `
-      <a class="camp-stage camp-monitor" href="producto.html?p=monitor-ultrawide-gaming-34gl750-b" aria-label="Ver el monitor LG UltraWide 34 pulgadas 34GL750-B">
-        <img class="monitor" src="${HERO}lg-34gl750.webp" alt="" width="899" height="527" fetchpriority="high">
-        <span class="camp-tag">Monitor LG UltraWide 34″ 34GL750-B · bajo pedido</span>
+      <a class="camp-stage camp-monitor" href="producto.html?p=board-b560m-aorus-gigabyte" aria-label="Ver la board B560M AORUS Elite de Gigabyte">
+        <img class="monitor" src="${HERO}b560m-aorus-elite.webp" alt="" width="1008" height="587" fetchpriority="high">
+        <span class="camp-tag">Board Gigabyte B560M AORUS Elite · bajo pedido</span>
       </a>
       <div class="camp-copy">
         <h1>Tu próximo setup, al precio de hoy.</h1>
