@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Catálogo · Viva Digital</title>
+  <meta name="description" content="Catálogo de Viva Digital con filtros por categoría, marca, disponibilidad y precio.">
+  <meta name="theme-color" content="#0D0F14">
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="shared/cart.css">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body data-page="catalogo">
+  <a class="skip" href="#main">Saltar al contenido</a>
+  <header class="top" id="top"></header>
+  <main id="main">
+    <div class="page-head"><nav class="crumbs" id="crumbs" aria-label="Ruta"></nav><h1 id="cat-title">Catálogo</h1></div>
+    <div class="catalog">
+      <aside class="rail" aria-label="Filtros"><form id="filters" class="filters" onsubmit="return false"></form></aside>
+      <div class="cat-main">
+        <div class="toolbar">
+          <p id="count" class="count" aria-live="polite"></p>
+          <div class="toolbar-r">
+            <button class="btn btn-outline btn-sm filter-btn" type="button" id="filter-open">Filtrar <span id="filter-n"></span></button>
+            <label class="sort"><span>Ordenar</span><select id="orden"><option value="">Recomendados</option><option value="menor">Menor precio</option><option value="mayor">Mayor precio</option></select></label>
+          </div>
+        </div>
+        <div class="active" id="active"></div>
+        <h2 class="sr-only">Productos</h2>
+        <div class="grid" id="grid"></div>
+        <nav class="pager" id="pager" aria-label="Páginas"></nav>
+      </div>
+    </div>
+    <dialog class="sheet-f" id="filter-sheet" aria-labelledby="fs-t">
+      <div class="sheet-head"><h2 id="fs-t">Filtrar</h2><button class="icon-btn" type="button" data-close aria-label="Cerrar filtros"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+      <div id="filter-slot" class="sheet-body"></div>
+      <div class="sheet-foot"><button class="btn btn-primary btn-block" type="button" data-close>Ver productos</button></div>
+    </dialog>
+  </main>
+  <footer class="foot" id="foot"></footer>
+  <script src="shared/data.js"></script>
+  <script src="shared/brands.js"></script>
+  <script src="shared/cart.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
